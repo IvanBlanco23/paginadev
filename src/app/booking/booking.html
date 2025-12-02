@@ -1,0 +1,31 @@
+<div class="booking-wrapper">
+  <section class="booking-container">
+
+    <h1 class="title">Agendar Cita</h1>
+    <p class="subtitle">Selecciona una fecha y hora para programar tu cita con nosotros.</p>
+
+    <form [formGroup]="form" (ngSubmit)="book()" class="form-box">
+
+      <label>Nombre</label>
+      <input type="text" formControlName="nombre" />
+
+      <label>Email</label>
+      <input type="email" formControlName="email" />
+
+      <label>Fecha</label>
+      <input type="date" formControlName="fecha" />
+
+      <label>Hora</label>
+      <select formControlName="hora">
+        <option value="">Seleccione una hora</option>
+        <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+      </select>
+
+      <button type="submit">Agendar</button>
+
+      <p *ngIf="scheduled" class="success">¡Cita agendada correctamente!</p>
+
+    </form>
+
+  </section>
+</div>

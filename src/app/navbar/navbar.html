@@ -1,0 +1,34 @@
+<!-- Ruta: src/app/navbar/navbar.component.html -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" routerLink="/" (click)="close()">
+      <span class="logo-piece">SOLID</span><span class="logo-accent">GAMES</span>
+      <small class="tag">DevTeam</small>
+    </a>
+
+    <button class="burger" aria-label="Toggle menu" (click)="toggle()" [attr.aria-expanded]="open()">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+
+    <ul class="links desktop">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Inicio</a></li>
+      <li><a routerLink="/services" routerLinkActive="active">Servicios</a></li>
+      <li><a routerLink="/about" routerLinkActive="active">Nosotros</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active">Contacto</a></li>
+      <li class="cta"><a routerLink="/booking" class="btn" (click)="close()">Agendar</a></li>
+    </ul>
+  </div>
+
+  <!-- menú móvil -->
+  <div class="mobile-menu" *ngIf="open()">
+    <ul class="links mobile-list">
+      <li><a routerLink="/" (click)="close()">Inicio</a></li>
+      <li><a routerLink="/services" (click)="close()">Servicios</a></li>
+      <li><a routerLink="/about" (click)="close()">Nosotros</a></li>
+      <li><a routerLink="/contact" (click)="close()">Contacto</a></li>
+      <li class="cta-mobile"><a routerLink="/booking" class="btn" (click)="close()">Agendar</a></li>
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,150 @@
+/* Ruta: src/app/navbar/navbar.component.css */
+/* Retro Arcade / Retro 80s style */
+:host { display:block; font-family: 'Press Start 2P', system-ui, sans-serif; }
+
+/* NAV CONTAINER */
+.nav {
+  width: 100%;
+  background: linear-gradient(135deg, #0b0221 0%, #12042b 60%);
+  color: #fff;
+  border-bottom: 3px solid rgba(255,255,255,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.55);
+}
+
+/* inner */
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+}
+
+/* BRAND */
+.brand {
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  text-decoration:none;
+  color: white;
+  font-weight:700;
+  letter-spacing: 0.02em;
+}
+.logo-piece {
+  background: linear-gradient(90deg,#ffea00 0%, #ff6b00 100%);
+  color: #0b0833;
+  padding:6px 10px;
+  border-radius:6px;
+  box-shadow: 0 6px 18px rgba(255,107,0,0.16), inset 0 -3px 0 rgba(0,0,0,0.12);
+  transform: translateY(-1px);
+}
+.logo-accent {
+  color: #9bf;
+  text-shadow: 0 2px 8px rgba(139,0,255,0.25);
+}
+.tag {
+  display:block;
+  font-size:9px;
+  color:#ffdf80;
+  margin-left:6px;
+  opacity:0.95;
+}
+
+/* LINKS - desktop */
+.links.desktop {
+  display:flex;
+  gap:18px;
+  align-items:center;
+  list-style:none;
+}
+.links.desktop a {
+  color:#f5f5f5;
+  text-decoration:none;
+  padding:8px 10px;
+  border-radius:6px;
+  transition: all .18s ease;
+  font-size:12px;
+}
+.links.desktop a:hover {
+  transform: translateY(-4px);
+  text-shadow: 0 0 8px rgba(255,255,255,0.08);
+  color:#fff;
+}
+/* active link */
+.links.desktop a.active {
+  background: linear-gradient(90deg,#00ff9f33, #00d4ff22);
+  box-shadow: 0 6px 18px rgba(0,217,255,0.09);
+  color: #fff;
+}
+
+/* CTA */
+.btn {
+  display:inline-block;
+  padding:10px 16px;
+  background: linear-gradient(90deg,#ff0066, #ff8a00);
+  color:white;
+  border-radius:10px;
+  box-shadow: 0 8px 30px rgba(255,0,102,0.18);
+  font-weight:700;
+  text-decoration:none;
+  font-size:12px;
+}
+.cta a.btn { padding:10px 16px; }
+
+/* BURGER */
+.burger {
+  display:none;
+  width:44px;
+  height:44px;
+  background: linear-gradient(180deg,#111 0%, #1b0f2b 100%);
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.burger-line {
+  display:block;
+  width:18px;
+  height:2px;
+  background:linear-gradient(90deg,#fff,#ffd2ff);
+  margin:3px 0;
+  border-radius:2px;
+}
+
+/* MOBILE MENU */
+.mobile-menu {
+  background: linear-gradient(180deg,#0b0b12, #12071a);
+  border-top: 1px dashed rgba(255,255,255,0.04);
+  padding: 12px 20px;
+}
+.mobile-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+.mobile-list a { color:#f0f0f0; text-decoration:none; padding:12px; border-radius:8px; display:block; }
+.mobile-list a:hover { background: rgba(255,255,255,0.03); transform: translateX(6px); }
+
+/* CTA mobile */
+.cta-mobile a.btn {
+  width:100%;
+  text-align:center;
+  padding:12px;
+  display:block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 880px) {
+  .links.desktop { display:none; }
+  .burger { display:flex; }
+  .brand { gap:6px; }
+  .logo-piece { padding:5px 8px; font-size:12px; }
+}
+
+/* small screens styling adjustments */
+@media (max-width: 420px) {
+  .nav-inner { padding: 10px; }
+  .hero-title { font-size: 18px; }
+}
